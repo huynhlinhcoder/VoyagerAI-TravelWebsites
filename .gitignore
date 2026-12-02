@@ -1,0 +1,17 @@
+# Dependencies & build output
+node_modules/
+dist/
+dist-ssr/
+coverage/
+
+# Secrets — only the example files are committed
+.env
+.env.*
+!.env.example
+
+# Local / editor config
+.claude/settings.local.json
+.vscode/
+.idea/
+.DS_Store
+*.log

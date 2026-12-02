@@ -1,0 +1,336 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-inter: "Inter", system-ui, sans-serif;
+  --font-outfit: "Outfit", "Inter", system-ui, sans-serif;
+  --font-poppins: "Poppins", "Inter", system-ui, sans-serif;
+  --font-montserrat: "Montserrat", "Inter", system-ui, sans-serif;
+  --font-roboto: "Roboto", "Inter", system-ui, sans-serif;
+  --font-manrope: "Manrope", "Inter", system-ui, sans-serif;
+  --font-jakarta-sans: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  --font-serif: "Noto Serif", "Lora", Georgia, serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --color-ink: #171717;
+  --color-paper: #f5f1e8;
+  --color-sand: #e9e2d4;
+  --color-clay: #c85c3b;
+  --color-stamp: #b33a32;
+  --color-moss: #7a8b72;
+}
+
+@source inline("font-inter font-outfit font-poppins font-montserrat font-roboto font-manrope font-jakarta-sans");
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background: #f5f1e8;
+  color: #171717;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-size: 15px;
+  line-height: 1.55;
+  font-synthesis: none;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-outfit);
+}
+
+/* Card titles often contain Vietnamese names. Use the UI font here instead of
+   a serif fallback, which can split accented glyphs into visibly loose text. */
+article h2.font-serif,
+article h3.font-serif {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.3;
+}
+
+#root {
+  min-height: 100svh;
+}
+
+::selection {
+  background: #c85c3b;
+  color: #fff;
+}
+
+input,
+select,
+textarea,
+button {
+  font: inherit;
+}
+
+.font-serif {
+  font-kerning: normal;
+  text-rendering: optimizeLegibility;
+}
+
+.footer-slogan {
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+/* ROUTE action system: inspired by an embossed travel pass on paper. */
+.route-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  border: 1px solid rgba(23, 23, 23, 0.22);
+  padding: 0.7rem 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  line-height: 1;
+  text-transform: uppercase;
+  transition:
+    transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 220ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    background-color 220ms ease,
+    border-color 220ms ease,
+    color 220ms ease;
+}
+
+.route-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 0 rgba(23, 23, 23, 0.72);
+}
+
+.route-btn:active:not(:disabled) {
+  transform: translateY(0) scale(0.98);
+  box-shadow: none;
+}
+
+.route-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.route-btn-primary {
+  border-color: #171717;
+  background: #171717;
+  color: #fff;
+}
+
+.route-btn-primary:hover:not(:disabled) {
+  border-color: #c85c3b;
+  background: #c85c3b;
+}
+
+.route-btn-accent {
+  border-color: #c85c3b;
+  background: #c85c3b;
+  color: #fff;
+}
+
+.route-btn-accent:hover:not(:disabled) {
+  border-color: #171717;
+  background: #e6ad93;
+  color: #171717;
+}
+
+.route-btn-ghost {
+  background: rgba(255, 255, 255, 0.55);
+  color: #171717;
+}
+
+.route-btn-ghost:hover:not(:disabled) {
+  border-color: #171717;
+  background: #fff;
+}
+
+.route-btn-danger {
+  border-color: rgba(179, 58, 50, 0.35);
+  background: #fff;
+  color: #a43c30;
+}
+
+.route-btn-danger:hover:not(:disabled) {
+  border-color: #b33a32;
+  background: #b33a32;
+  color: #fff;
+}
+
+.route-btn-inverse {
+  border-color: rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+}
+
+.route-btn-inverse:hover:not(:disabled) {
+  border-color: #fff;
+  background: #fff;
+  color: #171717;
+  box-shadow: 0 4px 0 rgba(200, 92, 59, 0.85);
+}
+
+.route-btn-compact {
+  min-height: 2rem;
+  padding: 0.48rem 0.65rem;
+  font-size: 0.59rem;
+}
+
+/* Existing controls retain their semantic colours, but receive the same
+   tactile travel-pass movement without requiring every page to be rewritten. */
+button:not(.route-btn) {
+  transition: transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 220ms ease, background-color 220ms ease, border-color 220ms ease, color 220ms ease;
+}
+
+button:not(.route-btn):hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 3px 0 rgba(23, 23, 23, 0.16);
+}
+
+button:not(.route-btn):active:not(:disabled) {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #c85c3b;
+  outline-offset: 3px;
+}
+
+/* =========================================================================
+   ROUTE EDITORIAL SELECT BOX & DROPDOWN UI/UX STYLING
+   ========================================================================= */
+select,
+.route-select {
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  -moz-appearance: none !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke-width='2' stroke='%23171717'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M19.5 8.25l-7.5 7.5-7.5-7.5' /%3E%3C/svg%3E") !important;
+  background-position: right 0.85rem center !important;
+  background-repeat: no-repeat !important;
+  background-size: 1rem !important;
+  padding-right: 2.5rem !important;
+  cursor: pointer;
+  border-radius: 2px;
+  transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+}
+
+select:hover:not(:disabled),
+.route-select:hover:not(:disabled) {
+  border-color: #171717;
+}
+
+select:focus,
+.route-select:focus {
+  border-color: #c85c3b !important;
+  outline: none !important;
+  box-shadow: 2px 2px 0px #171717 !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke-width='2.2' stroke='%23C85C3B'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M19.5 8.25l-7.5 7.5-7.5-7.5' /%3E%3C/svg%3E") !important;
+}
+
+select:disabled,
+.route-select:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  background-color: rgba(23, 23, 23, 0.05);
+}
+
+select option {
+  background-color: #f5f1e8;
+  color: #171717;
+  padding: 10px 14px;
+  font-family: inherit;
+}
+
+select option:checked {
+  background-color: #e9e2d4;
+  color: #c85c3b;
+  font-weight: 600;
+}
+
+/* Custom Dropdown Popover container */
+.route-dropdown-card {
+  border: 1px solid #171717;
+  background-color: #ffffff;
+  box-shadow: 4px 4px 0px #171717;
+  border-radius: 2px;
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  .route-btn,
+  button:not(.route-btn) {
+    transition-duration: 0.01ms;
+  }
+}
+
+/* Woodblock & Cartographic styles for Events */
+.woodblock-border {
+  border: 3px double #2b1810;
+  box-shadow: inset 0 0 0 1px #8a726b, 3px 3px 0px #1c1b1b;
+}
+.woodblock-card {
+  border: 2px solid #2b1810;
+  box-shadow: 4px 4px 0px #2b1810;
+  background-color: #f7f2ea;
+}
+.woodblock-seal-filled {
+  background-color: #b33a32;
+  color: #fff9f2;
+  border: 1.5px solid #2b1810;
+  box-shadow: 2px 2px 0px #2b1810;
+}
+.stamp-seal {
+  border: 2px solid #b33a32;
+  color: #b33a32;
+  font-family: var(--font-mono);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+.carto-grid {
+  background-image:
+    linear-gradient(to right, rgba(83, 99, 76, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(83, 99, 76, 0.08) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+.brass-border {
+  border: 1px solid #c8a368;
+  box-shadow: inset 0 0 0 1px #8a726b, 0 2px 4px rgba(28, 27, 27, 0.12);
+}
+@keyframes radar-pulse {
+  0% { transform: scale(0.85); opacity: 0.9; }
+  70% { transform: scale(2.4); opacity: 0; }
+  100% { transform: scale(2.6); opacity: 0; }
+}
+.radar-beacon::before {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 9999px;
+  border: 2px solid #c85c3b;
+  animation: radar-pulse 2.2s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+}
+.radar-beacon-secondary::before {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 9999px;
+  border: 2px solid #54724a;
+  animation: radar-pulse 2.6s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+  animation-delay: 0.8s;
+}
